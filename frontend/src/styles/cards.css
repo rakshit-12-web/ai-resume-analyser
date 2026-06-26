@@ -1,0 +1,63 @@
+
+
+.card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* List items jaise Strengths, Weaknesses ke andar */
+.card ul {
+  padding-left: 4px;
+  list-style: none; /* default bullet hata diya, apna bullet banayenge */
+}
+
+.card li {
+  margin-bottom: 8px;
+  padding-left: 22px;
+  position: relative;
+  animation: fadeInUp 0.4s ease both; /* animations.css se */
+}
+
+/* Apna custom bullet point (•) banaya hai blue color me */
+.card li::before {
+  content: "•";
+  color: var(--primary);
+  position: absolute;
+  left: 6px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* AnalysisCard ke title me icon (emoji) ke liye */
+.analysis-card-icon {
+  font-size: 16px;
+}
+
+/* Loading spinner jab card ke andar data fetch ho raha ho */
+.card-loading {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}

@@ -1,0 +1,192 @@
+
+
+.dashboard-hero {
+  margin-bottom: 20px;
+}
+
+.dashboard-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---------- TOP STATS CARDS (Total Reports, Average Score) ---------- */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px); /* hover karne pe thoda upar uthega */
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-icon {
+  font-size: 26px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- DASHBOARD LAYOUT (Upload box + History side by side) ---------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ---------- UPLOAD / DROPZONE BOX ---------- */
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* Jab file ko drag karke upar le aate ho */
+.dropzone.drag-active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  transform: scale(1.02);
+}
+
+/* Jab file already select ho gayi ho */
+.dropzone.has-file {
+  border-color: var(--good);
+  background: var(--good-light);
+}
+
+.dropzone-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.dropzone-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.dropzone-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- HISTORY LIST (purane resumes) ---------- */
+.history-list {
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background 0.2s ease, opacity 0.3s ease, transform 0.3s ease;
+  animation: fadeInUp 0.4s ease both; /* animations.css se */
+}
+
+.history-item:hover {
+  background: var(--bg);
+}
+
+/* Delete karte waqt item fade out hoke side me chala jaata hai */
+.history-item.removing {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.history-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.history-filename {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* lamba naam ho to "..." dikhega */
+}
+
+/* Score wala gol badge (jaise "82") */
+.history-score-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* Score ke hisab se color decide hota hai (JSX se class milti hai) */
+.score-good { background: var(--good); }   /* 75+ */
+.score-mid { background: var(--mid); }     /* 50-74 */
+.score-low { background: var(--danger); }  /* 50 se kam */
+
+/* ---------- EMPTY STATE (jab koi resume upload nahi hua ho) ---------- */
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Chhoti screen pe dono columns ek ke neeche ek aa jaayengi */
+@media (max-width: 700px) {
+  .dashboard-grid,
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
